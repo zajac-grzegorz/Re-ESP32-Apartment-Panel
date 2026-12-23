@@ -734,7 +734,7 @@
 #define LV_OBJ_STYLE_CACHE 1
 
 /** Widget names (lv_obj_set_name) */
-#define LV_USE_OBJ_NAME 0
+#define LV_USE_OBJ_NAME 1
 
 /** Widget id (lv_obj_set_id) */
 #define LV_USE_OBJ_ID 0

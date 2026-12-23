@@ -12,7 +12,8 @@
 #include <lvgl.h>
 
 #include "esp_lv_adapter_arduino.h"
-#include "ui.h"
+// #include "ui.h"
+#include "lvgl_ui_project1.h"
 
 using namespace esp_panel::drivers;
 using namespace esp_panel::board;
@@ -110,6 +111,8 @@ void setup()
     LED_STATUS_UPDATE(start(LED_WIFI_NEEDED));
 
     logger.debug(RE_TAG, "Starting Re ESP32 Apartment Panel");
+
+    Matter.selectNetwork(MATTER_NETWORK_WIFI, true);
 
     // Load configuration data from NVS
     configureStorage();
@@ -211,7 +214,7 @@ void setup()
 
     assert(board->begin());
 
-    board->getBacklight()->setBrightness(10);
+    board->getBacklight()->setBrightness(100);
 
     esp_lv_adapter_config_t adapter_config = ESP_LV_ADAPTER_DEFAULT_CONFIG();
     adapter_config.task_stack_size = 12 * 1024;
@@ -239,7 +242,9 @@ void setup()
 
     ESP_ERROR_CHECK(esp_lv_adapter_lock(-1));
     // lv_demo_widgets();
-    ui_init();
+    // ui_init();
+    lvgl_ui_project1_init("");
+    lv_screen_load(main_screen_create());
 
     esp_lv_adapter_unlock();
 
@@ -253,6 +258,9 @@ void setup()
     if (config.get<bool>("dev_matter"))
     {
         logger.debug(RE_TAG, "Initializing Matter On/Off Plugin EndPoint");
+
+        Matter.setBLECommissioningEnabled(false);
+        Matter.setBLEMemoryReleaseEnabled(true);
 
         // Start the Matter On/Off Plugin EndPoint and set the user callback for when the state is changed by the Matter Controller
         onOffPlugin.begin();
@@ -284,6 +292,7 @@ void setup()
 void loop()
 {
     // delay(100);
+    // matterRestartIfNoFabric();
 
     espConnect->loop();
     ReLED.getStatusLED()->check();
